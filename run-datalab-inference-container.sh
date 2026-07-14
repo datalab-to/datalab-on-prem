@@ -18,7 +18,7 @@
 #   SERVICE_ACCOUNT_KEY_FILE     Path to Google Cloud service account JSON key file
 #
 # Optional Environment Variables:
-#   DATALAB_MODEL               Model type: marker, chandra, chandra-small, or chandra-nolicense (default: marker)
+#   DATALAB_MODEL               Model type: marker, chandra, chandra-small, chandra-us, surya2, or chandra-nolicense (default: marker)
 #   CONTAINER_VERSION           Container version tag (default: latest)
 #   INFERENCE_PORT              Port to run the inference server on (default: 8000)
 #   INFERENCE_HOST              Host interface to bind to (default: localhost, use 0.0.0.0 for external access)
@@ -88,7 +88,7 @@ Required Environment Variables:
     SERVICE_ACCOUNT_KEY_FILE     Path to Google Cloud service account JSON key file
 
 Optional Environment Variables:
-    DATALAB_MODEL               Model type: marker, chandra, chandra-small, or chandra-nolicense (default: marker)
+    DATALAB_MODEL               Model type: marker, chandra, chandra-small, chandra-us, surya2, or chandra-nolicense (default: marker)
     CONTAINER_VERSION           Container version tag (default: latest)
     INFERENCE_PORT              Port to run the inference server on (default: 8000)
     INFERENCE_HOST              Host interface to bind to (default: 127.0.0.1, use 0.0.0.0 for external access)
@@ -195,11 +195,17 @@ case "$DATALAB_MODEL" in
     chandra-small)
         REPOSITORY_NAME="datalab-inference-container-chandra-small"
         ;;
+    chandra-us)
+        REPOSITORY_NAME="datalab-inference-container-chandra-us"
+        ;;
+    surya2)
+        REPOSITORY_NAME="datalab-inference-container-surya2"
+        ;;
     chandra-nolicense)
         REPOSITORY_NAME="datalab-inference-container-chandra-nolicense"
         ;;
     *)
-        print_error "Invalid DATALAB_MODEL: $DATALAB_MODEL. Valid options: marker, chandra, chandra-small, chandra-nolicense"
+        print_error "Invalid DATALAB_MODEL: $DATALAB_MODEL. Valid options: marker, chandra, chandra-small, chandra-us, surya2, chandra-nolicense"
         exit 1
         ;;
 esac
