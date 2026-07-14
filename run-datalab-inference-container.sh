@@ -184,6 +184,13 @@ INFERENCE_HOST="${INFERENCE_HOST:-127.0.0.1}"
 DOCKER_EXTRA_ARGS="${DOCKER_EXTRA_ARGS:-}"
 DAEMON_MODE="${DAEMON_MODE:-false}"
 
+# Determine the Artifact Registry repository. DATALAB_REPOSITORY, if set,
+# overrides the DATALAB_MODEL->repo mapping so any repo (e.g. a -nolicense
+# variant or a new model) can be targeted at runtime without editing this script.
+if [[ -n "${DATALAB_REPOSITORY:-}" ]]; then
+    REPOSITORY_NAME="$DATALAB_REPOSITORY"
+    print_info "Using repository override DATALAB_REPOSITORY=$REPOSITORY_NAME"
+else
 # Validate model type and set repository name
 case "$DATALAB_MODEL" in
     marker)
@@ -206,9 +213,11 @@ case "$DATALAB_MODEL" in
         ;;
     *)
         print_error "Invalid DATALAB_MODEL: $DATALAB_MODEL. Valid options: marker, chandra, chandra-small, chandra-us, surya2, chandra-nolicense"
+        print_error "(or set DATALAB_REPOSITORY to target a repository directly)"
         exit 1
         ;;
 esac
+fi
 
 # Container configuration
 REGISTRY_URL="us-docker.pkg.dev"
