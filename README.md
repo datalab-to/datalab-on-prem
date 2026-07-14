@@ -121,6 +121,7 @@ Use the tag names with the `CONTAINER_VERSION` environment variable to run a spe
 Other environment variables you can set include:
 
 - `DATALAB_MODEL` to select the model type: `marker` (default), `surya2`, `chandra-small`, `chandra`, or `chandra-us`.
+- `DATALAB_REPOSITORY` to target an Artifact Registry repository directly, overriding `DATALAB_MODEL`. Use this to pull a repo that isn't in the list above (for example a `-nolicense` variant) without editing the scripts, e.g. `DATALAB_REPOSITORY=datalab-inference-container-surya2`.
 - `CONTAINER_VERSION` if you don't want to use the image tagged `:latest`.
 - `INFERENCE_PORT` to set the port to a value other than 8000.
 - `INFERENCE_HOST` to control which network interface the container binds to (default: `127.0.0.1` for local access only, set to `0.0.0.0` for external access).
