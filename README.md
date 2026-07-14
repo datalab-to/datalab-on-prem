@@ -19,8 +19,10 @@ If you need help troubleshooting or have questions, please reach out to [support
 Datlab offers a container for each of our models:
 
 - **`marker`** (default): Our original Marker/Surya-based inference engine. Fastest, but less accurate.
+- **`surya2`**: Surya OCR 2, a compact (~650M parameter) OCR model with a small VRAM footprint. Runs comfortably on a single workstation/consumer GPU (e.g. RTX 4090 / 5090 / RTX PRO 6000).
 - **`chandra-small`**: A smaller version of Chandra. A balance of accuracy and latency -- in between `marker` and `chandra`.
 - **`chandra`**: Our [latest model, which tops third-party OCR benchmarks](https://www.datalab.to/blog/introducing-chandra). Slowest, but most accurate.
+- **`chandra-us`**: A Chandra-family model variant. Serves identically to `chandra` (same API and output format) with different underlying weights.
 
 By default, scripts use the `marker` container. To use a different model type, set the `DATALAB_MODEL` environment variable (see examples below).
 
@@ -45,6 +47,18 @@ export SERVICE_ACCOUNT_KEY_FILE=path/to/key.json
 
 # Run Chandra-small container
 export DATALAB_MODEL=chandra-small
+export DATALAB_LICENSE_KEY=your-license-key
+export SERVICE_ACCOUNT_KEY_FILE=path/to/key.json
+./run-datalab-inference-container.sh
+
+# Run Surya OCR 2 container
+export DATALAB_MODEL=surya2
+export DATALAB_LICENSE_KEY=your-license-key
+export SERVICE_ACCOUNT_KEY_FILE=path/to/key.json
+./run-datalab-inference-container.sh
+
+# Run Chandra-US container
+export DATALAB_MODEL=chandra-us
 export DATALAB_LICENSE_KEY=your-license-key
 export SERVICE_ACCOUNT_KEY_FILE=path/to/key.json
 ./run-datalab-inference-container.sh
@@ -106,7 +120,7 @@ Use the tag names with the `CONTAINER_VERSION` environment variable to run a spe
 
 Other environment variables you can set include:
 
-- `DATALAB_MODEL` to select the model type: `marker` (default), `chandra`, or `chandra-small`.
+- `DATALAB_MODEL` to select the model type: `marker` (default), `surya2`, `chandra-small`, `chandra`, or `chandra-us`.
 - `CONTAINER_VERSION` if you don't want to use the image tagged `:latest`.
 - `INFERENCE_PORT` to set the port to a value other than 8000.
 - `INFERENCE_HOST` to control which network interface the container binds to (default: `127.0.0.1` for local access only, set to `0.0.0.0` for external access).

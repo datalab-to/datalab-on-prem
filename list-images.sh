@@ -12,7 +12,7 @@
 #
 # Optional Environment Variables:
 #   FORMAT                       Output format: table, json, or tags-only (default: table)
-#   DATALAB_MODEL                Model type: marker, chandra, or chandra-small (default: marker)
+#   DATALAB_MODEL                Model type: marker, chandra, chandra-small, chandra-us, or surya2 (default: marker)
 #
 # Examples:
 #   # Basic usage - show table format (Marker)
@@ -72,7 +72,7 @@ Required Environment Variables:
 
 Optional Environment Variables:
     FORMAT                       Output format: table, json, or tags-only (default: table)
-    DATALAB_MODEL                Model type: marker, chandra, or chandra-small (default: marker)
+    DATALAB_MODEL                Model type: marker, chandra, chandra-small, chandra-us, or surya2 (default: marker)
 
 Examples:
     # Basic usage - show table format
@@ -139,8 +139,14 @@ case "$DATALAB_MODEL" in
     chandra-small)
         REPOSITORY_NAME="datalab-inference-container-chandra-small"
         ;;
+    chandra-us)
+        REPOSITORY_NAME="datalab-inference-container-chandra-us"
+        ;;
+    surya2)
+        REPOSITORY_NAME="datalab-inference-container-surya2"
+        ;;
     *)
-        print_error "Invalid DATALAB_MODEL: $DATALAB_MODEL. Valid options: marker, chandra, chandra-small"
+        print_error "Invalid DATALAB_MODEL: $DATALAB_MODEL. Valid options: marker, chandra, chandra-small, chandra-us, surya2"
         exit 1
         ;;
 esac
