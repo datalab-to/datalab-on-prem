@@ -161,7 +161,7 @@ This might be desirable if, e.g. you want to send requests to the machine runnin
 
 ## Running multiple instances
 
-Our self-service on-prem license allows 1-to-3 running instances, each of which must stand alone. Instances beyond the first must be purchased ([details are here](https://documentation.datalab.to/docs/on-prem/self-serve/overview)).
+Our self-service on-prem license allows 1-to-3 running instances, each of which must stand alone. Instances beyond the first must be purchased ([details are here](https://docs.datalab.to/docs/on-prem/self-serve/overview)).
 
 Our intent with multiple instances is to allow customers to run instances in different environments/contexts (e.g. dev, stage, production).
 
@@ -190,3 +190,7 @@ You will get better performance out of GPUs at the 80GB VRAM tier.
 ## Chandra
 
 For Chandra, we recommend running either of - B200, H200, H100, A100.
+
+# Community
+
+Join the [Datalab Slack community](https://www.datalab.to/community?utm_source=gh-datalab-on-prem&utm_medium=readme) to ask questions, share what you're building and hear about new releases. Report bugs and request features in [GitHub issues](https://github.com/datalab-to/datalab-on-prem/issues).
