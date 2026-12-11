@@ -28,6 +28,8 @@ service account key; a GPU for useful speed.
 
 - Follow the [org guide](https://github.com/datalab-to/.github/blob/main/CONTRIBUTING.md). Write PR
   descriptions with the headings in the PR template.
+- Title PRs as Conventional Commits, `<type>(<scope>): <description>`; the guide lists the types.
+  PRs are squash-merged, so the title becomes the commit message.
 - Keep each PR to one change, and don't reformat unrelated lines.
 - Say in the PR which checks you ran, and whether you ran the container.
 - Never put a real license key, service account key or other credential in the repo, an example or
