@@ -1,0 +1,20 @@
+# Based on datalab-to/.github's .github/dependabot.yml.
+# Version updates run monthly. Security updates have their own repo settings.
+# Wait a week for new releases before proposing an update.
+version: 2
+updates:
+  # GitHub Actions: third-party actions and the pins on datalab-to/.github's shared workflows
+  # (release, changelog check, labels, issue bots). Actions are pinned to commit SHAs, so every
+  # release is an update; monthly keeps that to one pull request a month.
+  - package-ecosystem: github-actions
+    directory: /
+    schedule:
+      interval: monthly
+    commit-message:
+      prefix: ci
+      include: scope
+    cooldown:
+      default-days: 7
+    groups:
+      github-actions:
+        patterns: ["*"]
